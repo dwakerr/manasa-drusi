@@ -75,6 +75,18 @@
   .hidden { display:none; }
   .back { background:transparent; color:#9aa3af; border:1px solid #2a2f3a; border-radius:10px; padding:8px 16px; cursor:pointer; font-family:inherit; font-size:14px; margin-bottom:14px; }
   .back:hover { color:#e8eaed; }
+  /* ==== اختبار كتابة ==== */
+  .wtype { display:inline-block; background:#2a2433; color:#c4b5fd; border:1px solid #4c3d6b; border-radius:8px; padding:3px 10px; font-size:12px; font-weight:700; margin-bottom:10px; }
+  .wans { width:100%; background:#10131a; color:#e8eaed; border:1.5px solid #2a2f3a; border-radius:12px; padding:12px 14px; font-size:15px; font-family:inherit; min-height:110px; resize:vertical; line-height:1.8; }
+  .wans:focus { outline:none; border-color:#4ade80; }
+  .wans:disabled { opacity:.75; cursor:default; }
+  .wmodel { background:#10131a; border:1px dashed #4ade80; border-radius:12px; padding:12px 16px; font-size:14.5px; line-height:1.9; margin-top:12px; color:#d1fae5; }
+  .wmodel .lbl { color:#4ade80; font-weight:800; }
+  .wverdict { font-size:15px; font-weight:800; margin-top:12px; }
+  .wverdict.ok { color:#4ade80; } .wverdict.bad { color:#f87171; }
+  .wself { background:transparent; color:#f59e0b; border:1px solid #f59e0b; border-radius:10px; padding:6px 14px; font-size:13px; cursor:pointer; font-family:inherit; margin-top:8px; font-weight:700; }
+  .wself:hover { background:rgba(245,158,11,.1); }
+  .whint { color:#9aa3af; font-size:12.5px; margin-top:8px; }
   @media (max-width:600px){ .two{grid-template-columns:1fr;} h1{font-size:24px;} .qtext{font-size:16px;} }
 </style>
 </head>
@@ -98,8 +110,8 @@
 
     <div class="pcard click" style="--ac:#4ade80; --acbg:rgba(74,222,128,.12)" onclick="show('sci')">
       <div class="head"><div class="ic">🧪</div><h3>العلوم</h3></div>
-      <p class="desc">مراجعة شاملة للدروس + 21 نموذج اختبار تفاعلي.</p>
-      <div class="count">45 سؤالًا</div>
+      <p class="desc">مراجعة شاملة للدروس + 21 نموذج اختيار من متعدد + 5 نماذج اختبار كتابة (تعريفات وأسئلة كتابية).</p>
+      <div class="count">21 نموذج اختيارات + 5 نماذج كتابة</div>
       <div class="foot"><button class="enter" onclick="event.stopPropagation();show('sci')">ادخل ←</button></div>
     </div>
 
@@ -137,6 +149,12 @@
       <p class="desc">21 نموذجًا × 10 أسئلة اختيار من متعدد، تصحيح فوري، درجة وتقييم.</p>
       <div class="count">21 نموذجًا</div>
       <div class="foot"><button class="enter" style="--ac:#f59e0b; background:#f59e0b" onclick="event.stopPropagation();show('quizlist')">ادخل ←</button></div>
+    </div>
+    <div class="pcard click" style="--ac:#a78bfa; --acbg:rgba(167,139,250,.12)" onclick="show('writelist')">
+      <div class="head"><div class="ic">✍️</div><h3>اختبار كتابة</h3></div>
+      <p class="desc">5 نماذج × 20 سؤالًا كتابيًا بلا خيارات: تعريفات، أكمل الفراغ، اذكر، علل، قارن، صح/خطأ مع التبرير — تكتب إجابتك وتقارنها بالإجابة النموذجية.</p>
+      <div class="count">5 نماذج × 20 سؤالًا</div>
+      <div class="foot"><button class="enter" style="--ac:#a78bfa; background:#a78bfa" onclick="event.stopPropagation();show('writelist')">ادخل ←</button></div>
     </div>
   </div>
 </section>
@@ -253,6 +271,25 @@
   <div id="quizBody"></div>
 </section>
 
+<!-- ============ WRITTEN LIST ============ -->
+<section id="v-writelist" class="hidden">
+  <button class="back" onclick="show('sci')">← رجوع للعلوم</button>
+  <h1>✍️ اختبار كتابة</h1>
+  <div class="sub">5 نماذج × 20 سؤالًا كتابيًا — بلا خيارات إطلاقًا: تعريفات أولًا، ثم أكمل/اذكر/علل/قارن/صح وخطأ مع التبرير. اكتب إجابتك ثم قارنها بالإجابة النموذجية.</div>
+  <div class="qgrid" id="writeGrid"></div>
+</section>
+
+<!-- ============ WRITTEN RUN ============ -->
+<section id="v-writerun" class="hidden">
+  <button class="back" onclick="show('writelist')">← رجوع لنماذج الكتابة</button>
+  <div id="wHead" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <div style="font-size:18px;font-weight:800" id="wTitle"></div>
+    <div style="font-size:14px;color:#9aa3af" id="wScore"></div>
+  </div>
+  <div class="bar"><div id="wBar" style="width:0%"></div></div>
+  <div id="writeBody"></div>
+</section>
+
 </main>
 
 <script>
@@ -326,12 +363,13 @@ function saveScore(n,pct){var s=loadScores();s[n]={best:Math.max(pct,(s[n]&&s[n]
 
 /* ============ التنقل ============ */
 function show(v){
-  ["home","sci","sum","quizlist","quizrun"].forEach(function(x){
+  ["home","sci","sum","quizlist","quizrun","writelist","writerun"].forEach(function(x){
     document.getElementById("v-"+x).classList.toggle("hidden",x!==v);
-    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"?"sci":x));
+    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"||x==="writelist"||x==="writerun"?"sci":x));
     if(nb) nb.classList.toggle("on",x===v);
   });
   if(v==="quizlist") renderList();
+  if(v==="writelist") renderWList();
   window.scrollTo(0,0);
 }
 
@@ -405,6 +443,152 @@ function finish(){
     '<div class="note">تم حفظ نتيجتك تلقائيًا ✅</div>'+
     '<button class="btn" onclick="startQuiz('+cur.n+')">🔄 إعادة النموذج</button> '+
     '<button class="btn ghost" onclick="show(\'quizlist\')">رجوع للقائمة</button></div>';
+}
+
+/* ============ اختبار الكتابة: بنك الأسئلة (t: النوع, s: السؤال, a: الإجابة النموذجية, k: كلمات مفتاحية للفحص الآلي, need: عدد الكلمات المطلوب) ============ */
+var WBANK = [
+ {t:"تعريف", s:"عرّف الانتشار.", a:"حركة الجزيئات من منطقة التركيز العالي إلى المنخفض حتى الوصول إلى حالة الاتزان، دون حاجة إلى طاقة.", k:["تركيز","عالي","منخفض"], need:2},
+ {t:"تعريف", s:"عرّف النقل النشط.", a:"نقل المواد عبر الغشاء الخلوي عكس تدرج التركيز (من المنخفض إلى العالي) باستخدام طاقة ATP عبر بروتينات ناقلة.", k:["طاقة","عكس"], need:2},
+ {t:"تعريف", s:"عرّف الانتشار المُسوَّغ.", a:"انتشار الجزيئات التي لا تعبر الغشاء بنفسها (مثل السكريات) عبر بروتينات قنوية أو ناقلة، دون استهلاك طاقة.", k:["بروتين"], need:1},
+ {t:"تعريف", s:"عرّف الابتلاع الخلوي.", a:"عملية يحيط فيها الغشاء الخلوي بالمادة ويحصرها في حويصلة لتدخل إلى داخل الخلية.", k:["حويصلة","غشاء"], need:2},
+ {t:"تعريف", s:"عرّف الإخراج الخلوي.", a:"عملية تندمج فيها الحويصلة مع الغشاء الخلوي لتفرغ محتواها خارج الخلية.", k:["حويصلة","خارج"], need:2},
+ {t:"تعريف", s:"عرّف التكاثر اللاجنسي.", a:"تكاثر يشارك فيه فرد واحد فقط وينتج نسلًا مطابقًا له وراثيًا، وأساسه الانقسام الخلوي.", k:["فرد","مطابق"], need:2},
+ {t:"تعريف", s:"عرّف التكاثر الجنسي.", a:"تكاثر يبدأ من خلايا متماكبة (2n ← 1n) تنتج أمشاجًا تتحد لتكوين فرد جديد مختلف وراثيًا.", k:["متماكبة"], need:1},
+ {t:"تعريف", s:"عرّف الانقسام المنصف (Meiosis).", a:"انقسام خلوي ينتج خلايا بنصف عدد الكروموسومات الأصلي (1n)، وهو أساس التكاثر الجنسي.", k:["نصف"], need:1},
+ {t:"تعريف", s:"صف جزيء DNA من حيث الشكل والبنية.", a:"لولب مزدوج يتكون من وحدات تسمى النيوكليوتيدات، له نسخة في كل خلية، ويحمل شفرة تصنيع البروتين.", k:["لولب","نيوكليوتيد"], need:2},
+ {t:"تعريف", s:"عرّف الطفرات.", a:"تغيّرات تحدث في جزيء الـ DNA قد تُنتج بروتينًا معطوبًا أو خاطئ الوظيفة.", k:["DNA","تغي"], need:2},
+ {t:"تعريف", s:"عرّف الطراز الوراثي (Genotype).", a:"البنية الوراثية الداخلية للكائن الحي (تركيب الجينات مثل BB أو Bb).", k:["وراث","داخلي"], need:2},
+ {t:"تعريف", s:"عرّف الصفة الظاهرية (Phenotype).", a:"المظهر الخارجي للصفة على الكائن الحي.", k:["مظهر","خارج"], need:2},
+ {t:"تعريف", s:"ماذا يقول نموذج بوري للذرة؟", a:"الإلكترونات تدور حول النواة في مستويات طاقة محددة.", k:["الكترون","مستويات"], need:2},
+ {t:"تعريف", s:"ما المقصود بسحابة الإلكترون؟", a:"نموذج يحدد موقع الإلكترون بالاحتمال بدلًا من خط سلوك ثابت حول النواة.", k:["احتمال","الكترون"], need:2},
+ {t:"تعريف", s:"ماذا يقول نموذج دالتون للذرة؟", a:"العناصر تبني المواد، والذرات لا تتفكك ولا تتباعد، وكل عنصر ذراته متشابهة.", k:["عناصر","ذرات"], need:2},
+ {t:"أكمل الفراغ", s:"أكمل: النقل النشط يحتاج إلى طاقة على شكل جزيئات تُسمى ______.", a:"ATP (الأدنوسين ثلاثي الفوسفات).", k:["atp","أدنوسين"], need:1},
+ {t:"أكمل الفراغ", s:"أكمل: أساس التكاثر اللاجنسي هو ______.", a:"الانقسام الخلوي.", k:["انقسام"], need:1},
+ {t:"أكمل الفراغ", s:"أكمل: عدد الكروموسومات في خلية جسم الإنسان ______ وفي ذبابة الفاكهة ______.", a:"46 للإنسان و8 لذبابة الفاكهة.", k:["46","8"], need:2},
+ {t:"أكمل الفراغ", s:"أكمل: يحمل mRNA الشفرة الوراثية من النواة إلى ______.", a:"الريبوسوم.", k:["ريبوسوم"], need:1},
+ {t:"أكمل الفراغ", s:"أكمل: تنتج عملية الانقسام المنصف خلايا بنصف العدد الأصلي وتُرمز لها بالرمز ______.", a:"1n (نصف العدد الأصلي).", k:["1n","نصف"], need:1},
+ {t:"أكمل الفراغ", s:"أكمل: شحنة البروتون ______ وشحنة الإلكترون ______ وشحنة النيوترون ______ (على الترتيب).", a:"موجبة، سالبة، متعادلة.", k:["موجب","سالب","متعادل"], need:2},
+ {t:"أكمل الفراغ", s:"أكمل: تتكون جزيئات DNA من وحدات تُسمى ______، وشكلها ______.", a:"النيوكليوتيدات — لولب مزدوج.", k:["نيوكليوتيد","لولب"], need:2},
+ {t:"اذكر", s:"اذكر مراحل الانقسام الخلوي الأربع بالترتيب.", a:"الطور التمهيدي ← الاستوائي ← الانفصالي ← النهائي.", k:["تمهيدي","استوائي","انفصالي","نهائي"], need:3},
+ {t:"اذكر", s:"ماذا يحدث في الطور التمهيدي من الانقسام الخلوي؟", a:"تظهر الكروموسومات ويختفي الغلاف النووي.", k:["كروموسوم","غلاف"], need:2},
+ {t:"اذكر", s:"ماذا يحدث في الطور الانفصالي من الانقسام الخلوي؟", a:"تنفصل الكروموسومات وتتحرك نحو قطبي (طرفي) الخلية.", k:["تنفصل","كروموسوم"], need:2},
+ {t:"اذكر", s:"ماذا يحدث في الطور النهائي من الانقسام الخلوي؟", a:"يتشكل غلافان نوويان ثم ينقسم السيتوبلازم لتنفصل الخلية إلى خليتين.", k:["غلاف","سيتوبلازم"], need:2},
+ {t:"اذكر", s:"اذكر مثالين على كائنات تتكاثر لا جنسيًا.", a:"فطر الموركة، العفن، براعم البطاطس (أي مثالين منها).", k:["بطاطس","فطر","عفن","مورك"], need:2},
+ {t:"اذكر", s:"اذكر أنواع RNA الثلاثة مع وظيفة كل نوع.", a:"mRNA (المرسال): يحمل الشفرة من النواة إلى الريبوسوم • rRNA: مكوّن أساسي للريبوسوم • tRNA (الناقل): يحمل الأحماض الأمينية إلى الريبوسوم.", k:["mrna","مرسال","rrna","trna","ناقل","ريبوسوم"], need:3},
+ {t:"اذكر", s:"ما وظيفة الـ mRNA؟", a:"ينسخ الشفرة الوراثية من الـ DNA في النواة ويحملها إلى الريبوسوم.", k:["نواة","ريبوسوم"], need:2},
+ {t:"اذكر", s:"ما وظيفة الـ tRNA؟", a:"يحمل الأحماض الأمينية إلى الريبوسوم لتجميعها في سلسلة البروتين.", k:["حمض","أحماض","اميني"], need:1},
+ {t:"اذكر", s:"أين يتم تصنيع البروتين في الخلية؟", a:"في الريبوسوم، حيث تُجمّع الأحماض الأمينية حسب شفرة الـ mRNA.", k:["ريبوسوم"], need:1},
+ {t:"اذكر", s:"اذكر مثالًا على تأثير الطفرات على الإنسان.", a:"عمى الألوان — ناتج عن طفرة في الـ DNA تُنتج بروتينًا معطوبًا.", k:["عمى"], need:1},
+ {t:"اذكر", s:"متى تظهر الصفة السائدة؟ مثّل بالرموز.", a:"تظهر دائمًا إذا وُجدت، سواء كان الطراز BB أو Bb.", k:["bb"], need:1},
+ {t:"اذكر", s:"متى تظهر الصفة المتنحية؟", a:"لا تظهر إلا في الطراز الأصفّي bb فقط.", k:["bb","اصفي"], need:1},
+ {t:"اذكر", s:"في تهجين Bb × bb باستخدام مربع بانيّت: ما نسبة ظهور الصفة السائدة والمتنحية؟", a:"50% سائدة و50% متنحية (نسبة 2:2).", k:["50"], need:1},
+ {t:"اذكر", s:"ما فائدة مربع بانيّت (Punnett Square)؟", a:"أداة للتنبؤ بنسب الطرز الوراثية والصفات الظاهرية المتوقعة للأبناء في التهجين.", k:["تنبؤ","نسب"], need:1},
+ {t:"اذكر", s:"اذكر مدخلات عملية البناء الضوئي (التخلق).", a:"ثاني أكسيد الكربون + الماء + الطاقة الضوئية.", k:["ثاني اكسيد","ماء","ضو"], need:2},
+ {t:"اذكر", s:"اذكر نواتج عملية البناء الضوئي.", a:"الغلوكوز (سكريات) + الأكسجين.", k:["غلوكوز","اكسجين"], need:2},
+ {t:"اذكر", s:"اكتب معادلة التخلق (البناء الضوئي) بجميع مكوناتها.", a:"6CO₂ + 6H₂O + ضوء ← C₆H₁₂O₆ + 6O₂ (ثاني أكسيد الكربون + الماء + الضوء ← غلوكوز + أكسجين).", k:["ثاني اكسيد","ماء","غلوكوز","اكسجين","co2","ضو"], need:2},
+ {t:"اذكر", s:"اذكر الجسيمات دون الذرية الثلاثة مع شحنة كل منها.", a:"البروتون: موجبة • النيوترون: متعادلة (لا شحنة) • الإلكترون: سالبة (يدور حول النواة).", k:["بروتون","نيوترون","الكترون"], need:3},
+ {t:"اذكر", s:"اذكر تسلسل العلماء الذين طوّروا نماذج الذرة بالترتيب.", a:"دالتون ← كروكس ← طومسون ← رذرفورد ← تشادويك ← بوري ← سحابة الإلكترون.", k:["دالتون","طومسون","رذرفورد","تشادويك","بوري"], need:3},
+ {t:"اذكر", s:"ما الذي اكتشفه العالم طومسون؟ ومتى؟", a:"الإلكترونات عام 1897 باستخدام أنبوب الأشعة الكاثودية (CRT).", k:["الكترون","1897"], need:1},
+ {t:"اذكر", s:"من اكتشف النيوترون؟ وما علاقة كتلته بكتلة البروتون؟", a:"تشادويك، وكتلته مساوية لكتلة البروتون.", k:["تشادويك","مساوي"], need:2},
+ {t:"اذكر", s:"من أثبت أن معظم كتلة الذرة تتركز في نواة موجبة الشحنة؟", a:"رذرفورد — أثبت وجود النواة الموجبة واكتشف البروتون.", k:["رذرفورد"], need:1},
+ {t:"علل", s:"علل: يُعد النقل النشط مهمًا للخلية رغم وجود الانتشار.", a:"لأنه ينقل المواد عكس تدرج التركيز (من المنخفض إلى العالي) وهو ما لا يستطيع الانتشار فعله، فتحتاجه الخلية لتجميع بعض المواد داخلها.", k:["عكس","منخفض","عالي"], need:2},
+ {t:"علل", s:"علل: تُعد الطفرات خطيرة على الكائن الحي.", a:"لأنها قد تغيّر الشفرة الوراثية فيُنتَج بروتين معطوب لا يؤدي وظيفته، فتظهر أمراض أو صفات غير طبيعية (مثل عمى الألوان).", k:["بروتين","معطوب","وظيف"], need:2},
+ {t:"علل", s:"علل: لا تظهر الصفة المتنحية في وجود الصفة السائدة.", a:"لأن الصفة السائدة تحجب (تسود على) الصفة المتنحية، فلا يظهر أثرها إلا إذا انعدمت السائدة (bb).", k:["تحجب","تسود","bb","اصفي"], need:1},
+ {t:"علل", s:"علل: يُعد عدد النيوترونات غالبًا مساويًا لعدد البروتونات في الذرة.", a:"لأن النيوترون متعادل الشحنة وكتلته مساوية للبروتون، فيُلطّف (يوازن) كتلة النواة ويحافظ على استقرارها.", k:["كتل","نواة","متعادل"], need:2},
+ {t:"علل", s:"علل: تحتاج الخلية إلى بروتينات ناقلة في النقل النشط.", a:"لأن المواد تُنقل عكس تدرج التركيز (منخفض ← عالي)، ولا تعبر الغشاء بنفسها، فيحتاج النقل إلى بروتينات ناقلة تنفذ جزيئات ATP لتدفع المواد.", k:["عكس","atp","منخفض"], need:2},
+ {t:"علل", s:"علل: تُعد عمليتا التخلق والتنفس متعاكستان.", a:"لأن نواتج كل منهما هي مدخلات الأخرى: التخلق ينتج غلوكوز وأكسجين يستهلكهما التنفس، والتنفس ينتج ثاني أكسيد الكربون والماء اللذين تستخدمهما عملية التخلق.", k:["مدخل","نواتج"], need:1},
+ {t:"صح أو خطأ مع التبرير", s:"(صح أم خطأ مع التبرير): طفرات الجسيمات الدقيقة تنتقل بالوراثة.", a:"خطأ — طفرات الجسيمات الدقيقة لا تنتقل بالوراثة.", k:["خطا","لا تنتقل","ليست"], need:1},
+ {t:"صح أو خطأ مع التبرير", s:"(صح أم خطأ مع التبرير): النقل السلبي يحتاج إلى طاقة ATP.", a:"خطأ — النقل السلبي يتم دون طاقة، من التركيز العالي إلى المنخفض.", k:["خطا","دون","بدون","لا يحتاج"], need:1},
+ {t:"قارن", s:"قارن بين التكاثر اللاجنسي والتكاثر الجنسي (نقطتان على الأقل).", a:"اللاجنسي: فرد واحد يشارك، النسل مطابق وراثيًا، أسرع. الجنسي: يبدأ من خلايا متماكبة وأمشاج، والنسل مختلف وراثيًا.", k:["فرد","مطابق","متماكبة","مختلف"], need:2},
+ {t:"قارن", s:"قارن بين DNA و RNA باختصار.", a:"DNA: لولب مزدوج في النواة يحمل الشفرة الكاملة. RNA: أنواع (mRNA / rRNA / tRNA) تنقل الشفرة وتشارك في تصنيع البروتين عند الريبوسوم.", k:["لولب","ريبوسوم","mrna"], need:2},
+ {t:"قارن", s:"قارن بين الابتلاع الخلوي والإخراج الخلوي.", a:"الابتلاع: الغشاء يحيط بالمادة في حويصلة تدخل إلى داخل الخلية. الإخراج: الحويصلة تندمج مع الغشاء وتفرغ محتواها خارج الخلية.", k:["حويصلة","داخل","خارج"], need:2},
+ {t:"قارن", s:"قارن بين النقل السلبي والنقل النشط (من حيث الاتجاه والطاقة).", a:"السلبي: من التركيز العالي إلى المنخفض، دون طاقة. النشط: من المنخفض إلى العالي (عكس التدرج)، ويحتاج طاقة ATP عبر بروتينات ناقلة.", k:["عالي","طاقة","عكس"], need:2}
+];
+
+/* ==== منطق اختبار الكتابة ==== */
+var WORDER = {"تعريف":0,"أكمل الفراغ":1,"صح أو خطأ مع التبرير":2,"اذكر":3,"علل":4,"قارن":5};
+var WTAGS = ["الخلية والنقل","الانقسام والتكاثر","DNA و RNA","علم الوراثة","البناء الضوئي والذرة"];
+function wTag(n){return WTAGS[(n-1)%WTAGS.length];}
+function normAr(t){return (t||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ");}
+function buildWModel(n){
+  var rnd=mulberry32(n*104729+7);
+  var idx=shuffle(Array.from(Array(WBANK.length).keys()),rnd).slice(0,20);
+  idx.sort(function(a,b){var A=WORDER[WBANK[a].t];A=(A===undefined)?9:A;var B=WORDER[WBANK[b].t];B=(B===undefined)?9:B;return A-B;});
+  return idx.map(function(bi){return WBANK[bi];});
+}
+function loadWScores(){try{return JSON.parse(localStorage.getItem("manasa_wscores")||"{}");}catch(e){return {};}}
+function saveWScore(n,pct){var s=loadWScores();s[n]={best:Math.max(pct,(s[n]&&s[n].best)||0),tries:((s[n]&&s[n].tries)||0)+1};localStorage.setItem("manasa_wscores",JSON.stringify(s));}
+function renderWList(){
+  var s=loadWScores(), html="";
+  for(var n=1;n<=5;n++){
+    var sc=s[n];
+    var tag=sc? '<span class="tag done">✔ أفضل: '+sc.best+'% ('+sc.tries+' محاولة)</span>'
+              : '<span class="tag">لم يُحل بعد</span>';
+    html+='<div class="qcard" onclick="startWQuiz('+n+')"><div class="num">نموذج كتابة '+n+'</div><div class="title">اختبار كتابة — '+wTag(n)+'</div><div class="meta">20 سؤالًا كتابيًا • تعريفات وأكمل وعلل وقارن • بلا خيارات</div>'+tag+'</div>';
+  }
+  document.getElementById("writeGrid").innerHTML=html;
+}
+var wcur=null, wi=0, wscore=0;
+function startWQuiz(n){
+  wcur={n:n,qs:buildWModel(n)};
+  wi=0; wscore=0;
+  show("writerun");
+  document.getElementById("wTitle").textContent="✍️ نموذج الكتابة "+n+" — "+wTag(n);
+  renderWQ();
+}
+function renderWQ(){
+  var qs=wcur.qs, q=qs[wi];
+  document.getElementById("wScore").textContent="الدرجة: "+wscore+" / "+qs.length;
+  document.getElementById("wBar").style.width=(wi/qs.length*100)+"%";
+  var body=document.getElementById("writeBody");
+  body.innerHTML=
+    '<div class="qbox"><span class="wtype">'+q.t+'</span>'+
+    '<div class="qtext">السؤال '+(wi+1)+' من '+qs.length+': '+q.s+'</div>'+
+    '<textarea class="wans" id="wAns" placeholder="اكتب إجابتك هنا..."></textarea>'+
+    '<div id="wCheck"></div>'+
+    '<div class="qfoot"><button class="btn ghost" onclick="show(\'writelist\')">إنهاء</button>'+
+    '<button class="btn ghost" id="wCheckBtn" onclick="wCheck()" style="color:#c4b5fd;border-color:#4c3d6b">تحقق من إجابتي ✓</button>'+
+    '<button class="btn" id="wNextBtn" onclick="wNext()" disabled>التالي ←</button></div></div>';
+  document.getElementById("wAns").focus();
+}
+function wCheck(){
+  var q=wcur.qs[wi], ans=document.getElementById("wAns").value;
+  if(!normAr(ans)){ alert("اكتب إجابتك أولًا (أو اضغط إنهاء للخروج)."); return; }
+  var a=normAr(ans), hits=0;
+  (q.k||[]).forEach(function(kw){ if(a.indexOf(normAr(kw))!==-1) hits++; });
+  var need=q.need||1, ok=hits>=need;
+  var v='<div class="wverdict '+(ok?'ok':'bad')+'">'+(ok?'✔ إجابتك تضمنت عناصر الإجابة الصحيحة (احتُسبت +1).':'✘ إجابتك لم تَشمل العناصر المطلوبة (عدد الكلمات المفتاحية: '+hits+' من '+need+').')+'</div>'+
+    '<div class="wmodel"><span class="lbl">الإجابة النموذجية:</span> '+q.a+'</div>'+
+    '<div class="whint">التصحيح الآلي فحص كلمات مفتاحية فقط — إذا كانت إجابتك صحيحة بصياغة مختلفة، احتسبها بنفسك:</div>';
+  if(!ok) v+='<button class="wself" onclick="wSelf()">اعتبرها صحيحة ← احتسبها (+1)</button>';
+  document.getElementById("wCheck").innerHTML=v;
+  if(ok) wscore++;
+  document.getElementById("wAns").disabled=true;
+  document.getElementById("wScore").textContent="الدرجة: "+wscore+" / "+wcur.qs.length;
+  var nb=document.getElementById("wNextBtn"); nb.disabled=false;
+  nb.textContent=(wi===wcur.qs.length-1)?"عرض النتيجة 🎯":"التالي ←";
+}
+function wSelf(){
+  wscore++;
+  document.getElementById("wScore").textContent="الدرجة: "+wscore+" / "+wcur.qs.length;
+  var b=document.querySelector(".wself"); if(b) b.remove();
+}
+function wNext(){
+  wi++;
+  if(wi<wcur.qs.length){ renderWQ(); }
+  else wFinish();
+}
+function wFinish(){
+  var total=wcur.qs.length, pct=Math.round(wscore/total*100);
+  saveWScore(wcur.n,pct);
+  document.getElementById("wBar").style.width="100%";
+  document.getElementById("wScore").textContent="الدرجة: "+wscore+" / "+total;
+  document.getElementById("writeBody").innerHTML=
+    '<div class="qbox result"><div class="big">'+wscore+' / '+total+'</div>'+
+    '<div class="grade">'+pct+'% — '+grade(pct)+'</div>'+
+    '<div class="note">تم حفظ نتيجتك تلقائيًا ✅</div>'+
+    '<button class="btn" onclick="startWQuiz('+wcur.n+')">🔄 إعادة النموذج</button> '+
+    '<button class="btn ghost" onclick="show(\'writelist\')">رجوع للقائمة</button></div>';
 }
 </script>
 </body>
