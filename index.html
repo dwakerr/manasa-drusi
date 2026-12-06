@@ -7,63 +7,74 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; }
-  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: var(--foreground); background: var(--background); min-height:100vh; }
-  header { background: var(--card); border-bottom:1px solid var(--border); padding: 14px 20px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:10; }
-  .logo { font-size:22px; font-weight:800; color: var(--primary); white-space:nowrap; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color:#e8eaed; background:#0b0d10; min-height:100vh; }
+  header { background:#12151a; border-bottom:1px solid #2a2f3a; padding: 14px 20px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:10; flex-wrap:wrap; }
+  .logo { font-size:22px; font-weight:800; color:#4ade80; white-space:nowrap; }
   nav { display:flex; gap:8px; flex-wrap:wrap; }
-  nav button { background:transparent; color: var(--muted-foreground); border:1px solid transparent; border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; }
-  nav button.on { background: var(--primary); color: var(--primary-foreground); }
-  nav button:hover { color: var(--foreground); }
-  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+  nav button { background:transparent; color:#9aa3af; border:1px solid transparent; border-radius:10px; padding:8px 16px; font-size:15px; font-weight:600; cursor:pointer; font-family:inherit; }
+  nav button.on { background:#4ade80; color:#052e12; }
+  nav button:hover { color:#e8eaed; }
+  main { max-width: 1000px; margin: 0 auto; padding: 26px 16px 60px; }
   h1 { font-size:30px; margin:10px 0 4px; }
-  .sub { color: var(--muted-foreground); margin-bottom:20px; font-size:15px; }
+  .sub { color:#9aa3af; margin-bottom:22px; font-size:15px; }
   .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap:14px; }
-  .card { background: var(--card); color: var(--card-foreground); border:1px solid var(--border); border-radius: var(--radius); padding:18px 20px; }
-  .card h3 { margin:0 0 10px; font-size:17px; }
-  .card p { margin:0; color: var(--muted-foreground); font-size:14px; line-height:1.8; }
-  .card.click { cursor:pointer; transition: transform .12s; }
-  .card.click:hover { transform: translateY(-3px); border-color: var(--primary); }
-  .icon { font-size:26px; margin-bottom:8px; }
+  /* ==== بطاقات بنمط الصورة ==== */
+  .pcard { background:#171a20; border:1px solid #2a2f3a; border-radius:14px; padding:18px 20px; position:relative; overflow:hidden; }
+  .pcard::before { content:""; position:absolute; top:0; right:0; left:0; height:4px; background:var(--ac,#4ade80); }
+  .pcard .head { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .pcard .ic { width:44px; height:44px; border-radius:12px; background:var(--acbg,rgba(74,222,128,.12)); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .pcard h3 { margin:0; font-size:17px; font-weight:800; }
+  .pcard .desc { color:#9aa3af; font-size:13.5px; line-height:1.8; margin:0 0 10px; }
+  .pcard .count { font-size:13px; font-weight:700; color:var(--ac,#4ade80); margin-bottom:12px; }
+  .pcard .foot { display:flex; justify-content:flex-end; }
+  .enter { background:var(--ac,#4ade80); color:#0b0d10; border:none; border-radius:10px; padding:8px 20px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; transition: transform .12s, filter .12s; }
+  .enter:hover { transform: translateY(-2px); filter:brightness(1.1); }
+  .pcard.click { cursor:pointer; transition: transform .12s; }
+  .pcard.click:hover { transform: translateY(-3px); }
+  .card { background:#171a20; border:1px solid #2a2f3a; border-radius:14px; padding:18px 20px; }
+  .card h3 { margin:0 0 12px; font-size:17px; }
   ul { margin:8px 0 0; padding-right:18px; }
   li { margin-bottom:7px; line-height:1.85; font-size:14.5px; }
-  .term { font-weight:bold; color: var(--accent); }
-  .en { direction:ltr; unicode-bidi:embed; font-size:12px; color:var(--muted-foreground); }
+  .term { font-weight:bold; color:#4ade80; }
+  .en { direction:ltr; unicode-bidi:embed; font-size:12px; color:#9aa3af; }
   .flow { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-top:12px; }
-  .step { background: var(--secondary); color:var(--secondary-foreground); border:1px solid var(--border); border-radius:10px; padding:8px 12px; font-size:13.5px; font-weight:600; display:flex; flex-direction:column; }
-  .step small { font-weight:normal; color:var(--muted-foreground); }
-  .arrow { align-self:center; color:var(--muted-foreground); font-size:18px; font-weight:bold; }
-  .formula { background: var(--code-background); color: var(--code-foreground); border-radius:10px; padding:10px 14px; font-size:15px; margin-top:10px; text-align:center; direction:ltr; font-family:monospace; }
+  .step { background:#1f242c; color:#e8eaed; border:1px solid #2a2f3a; border-radius:10px; padding:8px 12px; font-size:13.5px; font-weight:600; display:flex; flex-direction:column; }
+  .step small { font-weight:normal; color:#9aa3af; }
+  .arrow { align-self:center; color:#9aa3af; font-size:18px; font-weight:bold; }
+  .formula { background:#10131a; color:#a5d6ff; border:1px solid #2a2f3a; border-radius:10px; padding:10px 14px; font-size:15px; margin-top:10px; text-align:center; direction:ltr; font-family:monospace; }
   .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .mini { background: var(--secondary); border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.8; }
-  .mini b { color: var(--accent); }
-  /* ===== quiz ===== */
-  .qgrid { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:12px; }
-  .qcard { background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding:14px 16px; cursor:pointer; transition: transform .12s; }
-  .qcard:hover { transform: translateY(-3px); border-color: var(--primary); }
-  .qcard .num { font-size:13px; color:var(--muted-foreground); font-weight:700; }
+  .mini { background:#1f242c; border-radius:10px; padding:10px 12px; font-size:13.5px; line-height:1.8; }
+  .mini b { color:#4ade80; }
+  /* ==== quiz ==== */
+  .qgrid { display:grid; grid-template-columns: repeat(auto-fill, minmax(210px,1fr)); gap:12px; }
+  .qcard { background:#171a20; border:1px solid #2a2f3a; border-radius:14px; padding:14px 16px; cursor:pointer; transition: transform .12s; position:relative; }
+  .qcard::before { content:""; position:absolute; top:0; right:0; left:0; height:3px; background:#f59e0b; border-radius:14px 14px 0 0; }
+  .qcard:hover { transform: translateY(-3px); border-color:#f59e0b; }
+  .qcard .num { font-size:13px; color:#9aa3af; font-weight:700; }
   .qcard .title { font-size:15px; font-weight:700; margin:4px 0 8px; }
-  .qcard .meta { font-size:12.5px; color:var(--muted-foreground); }
-  .qcard .tag { display:inline-block; background: var(--secondary); border-radius:8px; padding:2px 8px; font-size:11.5px; margin-top:8px; color: var(--secondary-foreground); }
-  .tag.done { background: rgba(48,164,88,.18); color: var(--success-foreground, #4ade80); }
-  .bar { height:8px; background: var(--secondary); border-radius:6px; overflow:hidden; margin:14px 0 20px; }
-  .bar > div { height:100%; background: var(--primary); border-radius:6px; transition: width .25s; }
-  .qbox { background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding:22px; }
+  .qcard .meta { font-size:12.5px; color:#9aa3af; }
+  .qcard .tag { display:inline-block; background:#1f242c; border-radius:8px; padding:2px 8px; font-size:11.5px; margin-top:8px; color:#9aa3af; }
+  .tag.done { background:rgba(74,222,128,.15); color:#4ade80; }
+  .bar { height:8px; background:#1f242c; border-radius:6px; overflow:hidden; margin:14px 0 20px; }
+  .bar > div { height:100%; background:#4ade80; border-radius:6px; transition: width .25s; }
+  .qbox { background:#171a20; border:1px solid #2a2f3a; border-radius:14px; padding:22px; }
   .qtext { font-size:18px; font-weight:700; line-height:1.9; margin-bottom:18px; }
-  .opt { display:block; width:100%; text-align:right; background: var(--secondary); color:var(--secondary-foreground); border:1.5px solid var(--border); border-radius:12px; padding:13px 16px; font-size:15px; font-family:inherit; cursor:pointer; margin-bottom:10px; transition: border-color .12s; }
-  .opt:hover:not(:disabled) { border-color: var(--primary); }
+  .opt { display:block; width:100%; text-align:right; background:#1f242c; color:#e8eaed; border:1.5px solid #2a2f3a; border-radius:12px; padding:13px 16px; font-size:15px; font-family:inherit; cursor:pointer; margin-bottom:10px; transition: border-color .12s; }
+  .opt:hover:not(:disabled) { border-color:#4ade80; }
   .opt:disabled { cursor:default; }
-  .opt.ok { background: rgba(48,164,88,.16); border-color:#2fa858; color:#4ade80; font-weight:700; }
-  .opt.bad { background: rgba(220,60,60,.12); border-color:#dc3c3c; color:#f87171; font-weight:700; }
+  .opt.ok { background:rgba(74,222,128,.14); border-color:#4ade80; color:#4ade80; font-weight:700; }
+  .opt.bad { background:rgba(248,113,113,.10); border-color:#f87171; color:#f87171; font-weight:700; }
   .qfoot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; }
-  .btn { background: var(--primary); color:var(--primary-foreground); border:none; border-radius:10px; padding:10px 22px; font-size:15px; font-weight:700; cursor:pointer; font-family:inherit; }
-  .btn.ghost { background:transparent; color:var(--muted-foreground); border:1px solid var(--border); }
+  .btn { background:#4ade80; color:#052e12; border:none; border-radius:10px; padding:10px 22px; font-size:15px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .btn.ghost { background:transparent; color:#9aa3af; border:1px solid #2a2f3a; }
   .btn:disabled { opacity:.4; cursor:default; }
   .result { text-align:center; padding:30px 20px; }
-  .result .big { font-size:52px; font-weight:800; color: var(--primary); }
+  .result .big { font-size:52px; font-weight:800; color:#4ade80; }
   .result .grade { font-size:20px; font-weight:700; margin:8px 0 4px; }
-  .result .note { color: var(--muted-foreground); margin-bottom:20px; }
+  .result .note { color:#9aa3af; margin-bottom:20px; }
   .hidden { display:none; }
-  .back { background:transparent; color:var(--muted-foreground); border:1px solid var(--border); border-radius:10px; padding:8px 16px; cursor:pointer; font-family:inherit; font-size:14px; margin-bottom:14px; }
+  .back { background:transparent; color:#9aa3af; border:1px solid #2a2f3a; border-radius:10px; padding:8px 16px; cursor:pointer; font-family:inherit; font-size:14px; margin-bottom:14px; }
+  .back:hover { color:#e8eaed; }
   @media (max-width:600px){ .two{grid-template-columns:1fr;} h1{font-size:24px;} .qtext{font-size:16px;} }
 </style>
 </head>
@@ -73,8 +84,7 @@
   <div class="logo">🎓 منصة دروسي</div>
   <nav>
     <button id="nav-home" class="on" onclick="show('home')">الرئيسية</button>
-    <button id="nav-sum" onclick="show('sum')">ملخص الدروس</button>
-    <button id="nav-quiz" onclick="show('quizlist')">الاختبارات (21 نموذجًا)</button>
+    <button id="nav-sci" onclick="show('sci')">العلوم</button>
   </nav>
 </header>
 
@@ -83,19 +93,58 @@
 <!-- ============ HOME ============ -->
 <section id="v-home">
   <h1>أهلًا بك في منصتك 🎓</h1>
-  <div class="sub">كل دروسك في مكان واحد — ملخص شامل + 21 نموذج اختبار تفاعلي لتتدرب وتتقن.</div>
+  <div class="sub">كل دروسك في مكان واحد — اختر المادة وادخل.</div>
   <div class="grid">
-    <div class="card click" onclick="show('sum')"><div class="icon">📚</div><h3>ملخص الدروس</h3><p>الوحدة الأولى (أنشطة الخلية، الانقسام، DNA وعلم الوراثة) + بداية الوحدة الثالثة (نماذج الذرة).</p></div>
-    <div class="card click" onclick="show('quizlist')"><div class="icon">📝</div><h3>21 نموذج اختبار</h3><p>كل نموذج 10 أسئلة اختيار من متعدد، تصحيح فوري، درجة ونسبة، وحفظ أفضل نتيجة لكل نموذج.</p></div>
-    <div class="card"><div class="icon">🧪</div><h3>ماذا تتدرب عليه؟</h3><p>النقل عبر الغشاء الخلوي • مراحل الانقسام الخلوي والمنصف • DNA وRNA وتصنيع البروتين • مربع بانيّت والصفات • معادلة البناء الضوئي • نماذج الذرة.</p></div>
-    <div class="card"><div class="icon">💡</div><h3>نصيحة</h3><p>اقرأ الملخص أولًا، ثم حل نموذجًا كل يوم — أفضل نتيجة تُحفظ تلقائيًا على جهازك حتى لو أغلقت الصفحة.</p></div>
+
+    <div class="pcard click" style="--ac:#4ade80; --acbg:rgba(74,222,128,.12)" onclick="show('sci')">
+      <div class="head"><div class="ic">🧪</div><h3>العلوم</h3></div>
+      <p class="desc">مراجعة شاملة للدروس + 21 نموذج اختبار تفاعلي.</p>
+      <div class="count">45 سؤالًا</div>
+      <div class="foot"><button class="enter" onclick="event.stopPropagation();show('sci')">ادخل ←</button></div>
+    </div>
+
+    <div class="pcard" style="--ac:#818cf8; --acbg:rgba(129,140,248,.12)">
+      <div class="head"><div class="ic">📌</div><h3>نصيحة</h3></div>
+      <p class="desc">ادخل قسم العلوم أولًا — وسيظهر لك خياران: <b style="color:#4ade80">مراجعة</b> تقرأ فيها الملخص، أو <b style="color:#f59e0b">اختبار</b> تحل فيه نماذج.</p>
+      <div class="count">&nbsp;</div>
+      <div class="foot"><button class="enter" style="--ac:#818cf8; background:#818cf8" onclick="show('sci')">ادخل ←</button></div>
+    </div>
+
+    <div class="pcard" style="--ac:#f472b6; --acbg:rgba(244,114,182,.12)">
+      <div class="head"><div class="ic">💡</div><h3>حفظ النتائج</h3></div>
+      <p class="desc">أفضل نتيجة لكل نموذج تُحفظ تلقائيًا في المتصفح — حتى لو أغلقت الصفحة أو أعدت فتح الرابط.</p>
+      <div class="count">&nbsp;</div>
+      <div class="foot"><button class="enter" style="--ac:#f472b6; background:#f472b6" onclick="show('sci')">ادخل ←</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SCI: مراجعة ولا اختبار؟ ============ -->
+<section id="v-sci" class="hidden">
+  <button class="back" onclick="show('home')">← رجوع للرئيسية</button>
+  <h1>🧪 العلوم</h1>
+  <div class="sub">وش تبي تعمل الآن؟</div>
+  <div class="grid">
+    <div class="pcard click" style="--ac:#38bdf8; --acbg:rgba(56,189,248,.12)" onclick="show('sum')">
+      <div class="head"><div class="ic">📖</div><h3>مراجعة</h3></div>
+      <p class="desc">الملخص الكامل: الخلية والنقل، الانقسام، DNA وRNA، علم الوراثة، البناء الضوئي، ونماذج الذرة.</p>
+      <div class="count">6 دروس</div>
+      <div class="foot"><button class="enter" style="--ac:#38bdf8; background:#38bdf8" onclick="event.stopPropagation();show('sum')">ادخل ←</button></div>
+    </div>
+    <div class="pcard click" style="--ac:#f59e0b; --acbg:rgba(245,158,11,.12)" onclick="show('quizlist')">
+      <div class="head"><div class="ic">📝</div><h3>اختبار</h3></div>
+      <p class="desc">21 نموذجًا × 10 أسئلة اختيار من متعدد، تصحيح فوري، درجة وتقييم.</p>
+      <div class="count">21 نموذجًا</div>
+      <div class="foot"><button class="enter" style="--ac:#f59e0b; background:#f59e0b" onclick="event.stopPropagation();show('quizlist')">ادخل ←</button></div>
+    </div>
   </div>
 </section>
 
 <!-- ============ SUMMARY ============ -->
 <section id="v-sum" class="hidden">
-  <button class="back" onclick="show('home')">← رجوع للرئيسية</button>
-  <h1>📚 ملخص الدروس</h1>
+  <button class="back" onclick="show('sci')">← رجوع للعلوم</button>
+  <h1>📖 مراجعة العلوم</h1>
   <div class="sub">وحدات الأحياء (الخلية – الوراثة) + بداية الوحدة الكيميائية (الذرة)</div>
 
   <div class="card">
@@ -117,7 +166,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="margin-top:14px">
     <h3><span class="term">2) التكاثر والانقسام الخلوي</span></h3>
     <ul>
       <li><span class="term">التكاثر اللاجنسي</span> <span class="en">Asexual Reproduction</span>: فرد واحد ينتج نسلًا مطابقًا (فطر الموركة، العفن، براعم البطاطس) — أساسه الانقسام الخلوي. <span class="term">الجنسي</span>: يبدأ من خلايا متماكبة (2n ← 1n).</li>
@@ -132,7 +181,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="margin-top:14px">
     <h3><span class="term">3) مادة الوراثة DNA و RNA</span></h3>
     <div class="two">
       <div class="mini"><b>DNA</b>: لولب مزدوج من <b>نيوكليوتيدات</b> — نسخة في كل خلية؛ ينفصل نصفه ليضاعف نفسه؛ يحمل شفرة تصنيع البروتين.</div>
@@ -149,7 +198,7 @@
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" style="margin-top:14px">
     <h3><span class="term">4) علم الوراثة</span></h3>
     <div class="two">
       <div class="mini"><b>السائدة</b> تظهر دائمًا إن وُجدت (BB أو Bb) — <b>المتنحية</b> لا تظهر إلا أصفّية (bb).</div>
@@ -159,7 +208,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card" style="margin-top:14px">
     <h3><span class="term">5) مراجعة الفصل 3 — البناء الضوئي</span></h3>
     <div class="formula">6CO₂ + 6H₂O + ضوء ← C₆H₁₂O₆ + 6O₂</div>
     <ul>
@@ -167,7 +216,7 @@
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" style="margin-top:14px">
     <h3><span class="term">6) الوحدة 3: لغز الذرة</span> — نماذج الذرة عبر الزمن</h3>
     <div class="flow">
       <div class="step">دالتون<small>عناصر تبني المواد، الذرات لا تتفكك</small></div><div class="arrow">←</div>
@@ -187,18 +236,18 @@
 
 <!-- ============ QUIZ LIST ============ -->
 <section id="v-quizlist" class="hidden">
-  <button class="back" onclick="show('home')">← رجوع للرئيسية</button>
-  <h1>📝 الاختبارات</h1>
+  <button class="back" onclick="show('sci')">← رجوع للعلوم</button>
+  <h1>📝 نماذج الاختبار</h1>
   <div class="sub">21 نموذجًا × 10 أسئلة — اضغط أي نموذج لتبدأ. أفضل نتيجة تُحفظ تلقائيًا.</div>
   <div class="qgrid" id="quizGrid"></div>
 </section>
 
 <!-- ============ QUIZ RUN ============ -->
 <section id="v-quizrun" class="hidden">
-  <button class="back" onclick="show('quizlist')">← رجوع لنموذج الاختبارات</button>
+  <button class="back" onclick="show('quizlist')">← رجوع لنماذج الاختبار</button>
   <div id="quizHead" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
     <div style="font-size:18px;font-weight:800" id="qTitle"></div>
-    <div style="font-size:14px;color:var(--muted-foreground)" id="qScore"></div>
+    <div style="font-size:14px;color:#9aa3af" id="qScore"></div>
   </div>
   <div class="bar"><div id="qBar" style="width:0%"></div></div>
   <div id="quizBody"></div>
@@ -260,7 +309,6 @@ var BANK = [
 function mulberry32(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function shuffle(arr,rnd){for(var i=arr.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t;}return arr;}
 var TITLES=["الخلية والنقل","الانقسام الخلوي","الوراثة وDNA","علم الوراثة","البناء الضوئي","نماذج الذرة"];
-function modelTitle(n){return "النموذج "+n;}
 function modelTag(n){return TITLES[(n-1)%TITLES.length];}
 function buildModel(n){
   var rnd=mulberry32(n*7919+13);
@@ -278,10 +326,10 @@ function saveScore(n,pct){var s=loadScores();s[n]={best:Math.max(pct,(s[n]&&s[n]
 
 /* ============ التنقل ============ */
 function show(v){
-  ["home","sum","quizlist","quizrun"].forEach(function(x){
+  ["home","sci","sum","quizlist","quizrun"].forEach(function(x){
     document.getElementById("v-"+x).classList.toggle("hidden",x!==v);
-    var nb=document.getElementById("nav-"+(x==="sum"?"sum":x==="quizlist"||x==="quizrun"?"quiz":"home"));
-    if(nb) nb.classList.toggle("on",(x===v)||(x==="quizrun"&&v==="quizrun"));
+    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"?"sci":x));
+    if(nb) nb.classList.toggle("on",x===v);
   });
   if(v==="quizlist") renderList();
   window.scrollTo(0,0);
@@ -305,7 +353,7 @@ function startQuiz(n){
   cur={n:n,qs:buildModel(n)};
   qi=0; score=0;
   show("quizrun");
-  document.getElementById("qTitle").textContent="📝 "+modelTitle(n)+" — "+modelTag(n);
+  document.getElementById("qTitle").textContent="📝 النموذج "+n+" — "+modelTag(n);
   renderQ();
 }
 function renderQ(){
