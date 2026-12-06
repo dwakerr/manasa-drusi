@@ -87,6 +87,15 @@
   .wself { background:transparent; color:#f59e0b; border:1px solid #f59e0b; border-radius:10px; padding:6px 14px; font-size:13px; cursor:pointer; font-family:inherit; margin-top:8px; font-weight:700; }
   .wself:hover { background:rgba(245,158,11,.1); }
   .whint { color:#9aa3af; font-size:12.5px; margin-top:8px; }
+  /* ==== فيديوهات المشاريع ==== */
+  .vcard { background:#171a20; border:1px solid #2a2f3a; border-radius:14px; padding:14px 16px; position:relative; }
+  .vcard::before { content:""; position:absolute; top:0; right:0; left:0; height:3px; background:#ef4444; border-radius:14px 14px 0 0; }
+  .vcard video { width:100%; border-radius:10px; background:#000; aspect-ratio:16/9; margin-bottom:10px; }
+  .vcard h3 { margin:0 0 6px; font-size:16px; }
+  .vcard .desc { color:#9aa3af; font-size:13px; line-height:1.8; margin:0 0 10px; }
+  .vcard .size { font-size:12px; color:#ef4444; font-weight:700; margin-bottom:10px; }
+  .dl { background:#ef4444; color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; text-decoration:none; display:inline-block; transition: filter .12s; }
+  .dl:hover { filter:brightness(1.12); }
   @media (max-width:600px){ .two{grid-template-columns:1fr;} h1{font-size:24px;} .qtext{font-size:16px;} }
 </style>
 </head>
@@ -156,7 +165,21 @@
       <div class="count">5 نماذج × 20 سؤالًا</div>
       <div class="foot"><button class="enter" style="--ac:#a78bfa; background:#a78bfa" onclick="event.stopPropagation();show('writelist')">ادخل ←</button></div>
     </div>
+    <div class="pcard click" style="--ac:#ef4444; --acbg:rgba(239,68,68,.12)" onclick="show('videos')">
+      <div class="head"><div class="ic">🎬</div><h3>فيديوهات المشاريع</h3></div>
+      <p class="desc">6 فيديوهات تجارب علمية (ملكية عامة من NASA) لمشروعك العلمي — شاهدها هنا ثم نزّل اللي تختاره لجهازك بضغطة واحدة.</p>
+      <div class="count">6 فيديوهات</div>
+      <div class="foot"><button class="enter" style="--ac:#ef4444; background:#ef4444" onclick="event.stopPropagation();show('videos')">ادخل ←</button></div>
+    </div>
   </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="v-videos" class="hidden">
+  <button class="back" onclick="show('sci')">← رجوع للعلوم</button>
+  <h1>🎬 فيديوهات المشاريع</h1>
+  <div class="sub">اختر فيديو، شاهد معاينة، ثم اضغط «نزّل لجهازي» — ينزل الملف مباشرة إلى جهازك. كل الفيديوهات من NASA بحق الملكية العامة (مسموح استخدامها في مشروعك).</div>
+  <div class="grid" id="videoGrid"></div>
 </section>
 
 <!-- ============ SUMMARY ============ -->
@@ -363,13 +386,14 @@ function saveScore(n,pct){var s=loadScores();s[n]={best:Math.max(pct,(s[n]&&s[n]
 
 /* ============ التنقل ============ */
 function show(v){
-  ["home","sci","sum","quizlist","quizrun","writelist","writerun"].forEach(function(x){
+  ["home","sci","sum","quizlist","quizrun","writelist","writerun","videos"].forEach(function(x){
     document.getElementById("v-"+x).classList.toggle("hidden",x!==v);
-    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"||x==="writelist"||x==="writerun"?"sci":x));
+    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"||x==="writelist"||x==="writerun"||x==="videos"?"sci":x));
     if(nb) nb.classList.toggle("on",x===v);
   });
   if(v==="quizlist") renderList();
   if(v==="writelist") renderWList();
+  if(v==="videos") renderVideos();
   window.scrollTo(0,0);
 }
 
@@ -589,6 +613,25 @@ function wFinish(){
     '<div class="note">تم حفظ نتيجتك تلقائيًا ✅</div>'+
     '<button class="btn" onclick="startWQuiz('+wcur.n+')">🔄 إعادة النموذج</button> '+
     '<button class="btn ghost" onclick="show(\'writelist\')">رجوع للقائمة</button></div>';
+}
+
+/* ============ فيديوهات المشاريع ============ */
+var VIDEOS=[
+ {f:"salt-crystals-iss.mp4", t:"تجربة بلورات الملح في محطة الفضاء", d:"رائد فضاء يزرع بلورات الملح في أفلام مائية داخل محطة الفضاء الدولية — تجربة الشدة السطحية والبلورات خطوة بخطوة.", s:"26 MB"},
+ {f:"water-cohesion.mp4", t:"خصائص الماء: التماسك والالتصاق", d:"تجربة القطارة مع رائد فضاء: قوة التماسك بين جزيئات الماء وكيف يلتصق الماء بالأسطح — تجربة مثالية عن خواص الماء.", s:"28 MB"},
+ {f:"spectroscopy.mp4", t:"أضواء النيون: المطيافية في العمل", d:"كيف نعرف مكوّنات المادة من ضوئها فقط؟ تجربة المطياف وخطوط الطيف للألماس والنيون — كيمياء وضوء.", s:"35 MB"},
+ {f:"rocket-boosters.mp4", t:"فيزياء الصواريخ: معززات الوقود الصلب", d:"كيف ينطلق الصاروخ؟ قوة الدفع، قانون نيوتن الثالث، وتجارب حقيقية على معززات مكوك الفضاء.", s:"34 MB"},
+ {f:"gravity-molecules.mp4", t:"كيف تؤثر الجاذبية على الجزيئات", d:"ماذا يحدث للجزيئات والسوائل في الجاذبية الصفرية؟ تجارب مثيرة من على متن محطة الفضاء.", s:"38 MB"},
+ {f:"lab-on-chip.mp4", t:"مختبر على شريحة: فحص الكائنات الدقيقة", d:"تقنية حديثة تفحص الكائنات الدقيقة على رقاقة بحجم الشريط — مثالي لمشروع تقنيات المختبر الحيوي.", s:"37 MB"}
+];
+function renderVideos(){
+  var html="";
+  VIDEOS.forEach(function(v){
+    html+='<div class="vcard"><video controls preload="metadata" src="videos/'+v.f+'"></video>'+
+      '<h3>'+v.t+'</h3><p class="desc">'+v.d+'</p><div class="size">⬇ '+v.s+' • NASA — ملكية عامة</div>'+
+      '<a class="dl" href="videos/'+v.f+'" download="'+v.t+'.mp4">⬇ نزّل لجهازي</a></div>';
+  });
+  document.getElementById("videoGrid").innerHTML=html;
 }
 </script>
 </body>
