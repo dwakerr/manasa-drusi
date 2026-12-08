@@ -106,6 +106,7 @@
   <nav>
     <button id="nav-home" class="on" onclick="show('home')">الرئيسية</button>
     <button id="nav-sci" onclick="show('sci')">العلوم</button>
+    <button id="nav-ara" onclick="show('ara')">اللغة العربية</button>
   </nav>
 </header>
 
@@ -122,6 +123,13 @@
       <p class="desc">مراجعة شاملة للدروس + 21 نموذج اختيار من متعدد + 5 نماذج اختبار كتابة (تعريفات وأسئلة كتابية).</p>
       <div class="count">21 نموذج اختيارات + 5 نماذج كتابة</div>
       <div class="foot"><button class="enter" onclick="event.stopPropagation();show('sci')">ادخل ←</button></div>
+    </div>
+
+    <div class="pcard click" style="--ac:#fbbf24; --acbg:rgba(251,191,36,.12)" onclick="show('ara')">
+      <div class="head"><div class="ic">📗</div><h3>اللغة العربية</h3></div>
+      <p class="desc">ملخص كتاب لغتي الخالدة ثالث متوسط ج1 — الوحدة الثانية (ص 122–132 و144–175): ملك الحزم والعزم، الجبل الأشم، الألف اللينة، اسم المفعول، الشرط، التمييز + نماذج اختبار.</p>
+      <div class="count">7 دروس + نماذج اختيارات</div>
+      <div class="foot"><button class="enter" style="--ac:#fbbf24; background:#fbbf24" onclick="event.stopPropagation();show('ara')">ادخل ←</button></div>
     </div>
 
     <div class="pcard" style="--ac:#818cf8; --acbg:rgba(129,140,248,.12)">
@@ -313,6 +321,155 @@
   <div id="writeBody"></div>
 </section>
 
+<!-- ============ ARA: اللغة العربية — مراجعة ولا اختبار؟ ============ -->
+<section id="v-ara" class="hidden">
+  <button class="back" onclick="show('home')">← رجوع للرئيسية</button>
+  <h1>📗 اللغة العربية</h1>
+  <div class="sub">لغتي الخالدة — ثالث متوسط ج1 • الوحدة الثانية (أعلام معاصرون): ص 122–132 و144–175</div>
+  <div class="grid">
+    <div class="pcard click" style="--ac:#38bdf8; --acbg:rgba(56,189,248,.12)" onclick="show('arasum')">
+      <div class="head"><div class="ic">📖</div><h3>مراجعة</h3></div>
+      <p class="desc">ملخص الدروس السبعة: ملك الحزم والعزم • الجبل الأشم • الألف اللينة في الأفعال غير الثلاثية • رسم ك، م بخط الرقعة • اسم المفعول • الشرط • التمييز.</p>
+      <div class="count">7 دروس</div>
+      <div class="foot"><button class="enter" style="--ac:#38bdf8; background:#38bdf8" onclick="event.stopPropagation();show('arasum')">ادخل ←</button></div>
+    </div>
+    <div class="pcard click" style="--ac:#f59e0b; --acbg:rgba(245,158,11,.12)" onclick="show('aqlist')">
+      <div class="head"><div class="ic">📝</div><h3>اختبار</h3></div>
+      <p class="desc">نماذج اختيار من متعدد على الدروس نفسها، تصحيح فوري ودرجة وتقييم، وأفضل نتيجة تُحفظ تلقائيًا.</p>
+      <div class="count">5 نماذج × 10 أسئلة</div>
+      <div class="foot"><button class="enter" style="--ac:#f59e0b; background:#f59e0b" onclick="event.stopPropagation();show('aqlist')">ادخل ←</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARA SUMMARY ============ -->
+<section id="v-arasum" class="hidden">
+  <button class="back" onclick="show('ara')">← رجوع للعربي</button>
+  <h1>📖 مراجعة اللغة العربية</h1>
+  <div class="sub">الوحدة الثانية: أعلام معاصرون — الصفحات 122–132 و144–175 من الجزء الأول</div>
+
+  <div class="card">
+    <h3><span class="term">1) ملك الحزم والعزم</span> — نص الفهم القرائي (ص 122–132)</h3>
+    <ul>
+      <li><span class="term">نوع النص</span>: سيرة ذاتية غيرية — يتحدث عن خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز.</li>
+      <li><span class="term">نشأته</span>: وُلد في الرياض، وتلقّى العلوم الدينية وختم القرآن الكريم، ودرس في مدرسة الأمراء.</li>
+      <li><span class="term">إمارته</span>: تولّى إمارة منطقة الرياض فنهضت عمرانيًّا وعلميًّا.</li>
+      <li><span class="term">البيعة</span>: بويع ملكًا للمملكة العربية السعودية في الثالث من ربيع الآخر عام <b>1436هـ</b>.</li>
+      <li><span class="term">مواقفه</span>: قاد <b>عاصفة الحزم</b> نصرةً لليمن الشقيق، وأسّس <b>مركز الملك سلمان للإغاثة والأعمال الإنسانية</b>، واهتم بالمواطن السعودي.</li>
+      <li><span class="term">سبب اللقبين</span>: <b>خادم الحرمين الشريفين</b> لخدمته الحرمين (وقال: «من خدم الحرمين الشريفين خدم دينه وبلاده») • <b>ملك الحزم والعزم</b> بعد عاصفة الحزم، ويدل على الحسم في القرار وقوة الإرادة.</li>
+    </ul>
+    <div class="two">
+      <div class="mini"><b>الحزم</b>: ضبط الأمر والأخذ فيه بالثقة.</div>
+      <div class="mini"><b>العزم</b>: الإرادة الماضية والإصرار.</div>
+      <div class="mini"><b>يانعة</b>: ناضجة نضرة.</div>
+      <div class="mini"><b>تتخايل</b>: تتزين وتتباهى.</div>
+      <div class="mini"><b>شحّذ الهمم</b>: نشّطها وقوّاها.</div>
+      <div class="mini"><b>اللحمة الوطنية</b>: تماسك أبناء الوطن والتفافهم.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">2) الجبل الأشم</span> — التحليل الأدبي (ص 144–152)</h3>
+    <ul>
+      <li><span class="term">النوع</span>: قصيدة شعرية <b>غرضها الرثاء</b>، من ديوان «أسرار وأسوار» للشاعر <b>إبراهيم الدامغ</b>.</li>
+      <li><span class="term">قيلت في</span>: الشيخ <b>عبدالرحمن بن ناصر السعدي</b> (من أعلام العلم الشرعي، صاحب تفسير «تيسير الكريم الرحمن»)، وشُبّه بالجبل لأنه <b>أَشَم = مرتفع</b> عُلاّ المكانة.</li>
+      <li><span class="term">الصفات</span>: الورع والتقوى (ورعٌ له بين الأنام تعلق) • الكرم والسخاء (فتراه يُغدق ما ينال) • البشاشة والوقار مع الكبير والصغير معًا • الحنان وتداعب الغِرّ الصغير • <b>غرس المحبة في القلوب فأثرت</b> • أثره في العلم والفنون • عُلاّه وسموّه، والوفاء له بعد وفاته (تلك المواكب خلف نعشك تَهذب).</li>
+    </ul>
+    <div class="formula" style="direction:rtl; font-family:inherit; color:#e8eaed">ورعٌ له بين الأنام تعلقُ ... ولدَى الإله محبّةٌ وتقربُ</div>
+    <div class="formula" style="direction:rtl; font-family:inherit; color:#e8eaed">غَرَسَ المحبةَ في القلوبِ فأثرتْ ... وزهتْ بما لديهِ ويَعزُبُ</div>
+    <div class="formula" style="direction:rtl; font-family:inherit; color:#e8eaed">يا أيُّها الجبلُ الأشَمُّ أما ترى ... تلك المواكبَ خلفَ نعشِكَ تَهذبُ</div>
+    <div class="two">
+      <div class="mini"><b>ورع</b>: تقوى.</div>
+      <div class="mini"><b>يُغدق</b>: يكثر قطره.</div>
+      <div class="mini"><b>يزِف</b>: يسرع.</div>
+      <div class="mini"><b>إهابه</b>: محيط جوانبه الطيبة.</div>
+      <div class="mini"><b>توثّب</b>: استعداد للانطلاق بقوة وتنافس.</div>
+      <div class="mini"><b>سُراه</b>: علياؤه وشرفه.</div>
+      <div class="mini"><b>سَناه</b>: ضوؤه الساطع في علو وارتفاع.</div>
+      <div class="mini"><b>نَهلن</b>: شربن من أول الشرب.</div>
+      <div class="mini"><b>الغادية</b>: سحابة تنشأ بين الفجر وطلوع الشمس وتمطر.</div>
+      <div class="mini"><b>الملهم</b>: المُلقَن في قلبه خير.</div>
+      <div class="mini"><b>المَعلم</b>: ما يُستدلّ به.</div>
+      <div class="mini"><b>الموكب</b>: جماعة يسيرون مشاة.</div>
+      <div class="mini"><b>قبس</b>: شعلة.</div>
+      <div class="mini"><b>غِرّ (ج: غِرين)</b>: الغافل.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">3) الألف اللينة في الأفعال غير الثلاثية</span> — الرسم الإملائي (ص 153–158)</h3>
+    <div class="two">
+      <div class="mini"><b>القاعدة</b>: تُرسم الألف اللينة في آخر الفعل غير الثلاثي (الرباعي والخماسي والسداسي) على صورة الياء <b>(ى)</b> إذا لم تُسبق بياء: <b>أعطى، اهتدى، انتهى، استدعى، تمنّى، تلاشى، استغنى</b>.</div>
+      <div class="mini"><b>الاستثناء</b>: إذا سبقتها ياء تُرسم ألفًا قائمة <b>(ا)</b> كراهةَ اجتماع ياءين: <b>أحيا، استحيا، تزيّا</b>.</div>
+    </div>
+    <ul>
+      <li>في غير الثلاثي <b>لا يُنظر إلى أصل الألف</b> (واوًا كانت أم ياءً) — النظر فقط إلى ما قبلها.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">4) رسم الكاف والميم بخط الرقعة</span> — الرسم الكتابي (ص 159–161)</h3>
+    <ul>
+      <li>خط الرقعة <b>خط يومي سريع</b>، حروفه مائلة، وبعض حروفها تنزل عن السطر.</li>
+      <li><span class="term">الكاف</span>: تُرسم على هيئة <b>(س)</b> صغيرة، وتُكتب منفصلة داخل الكلمة.</li>
+      <li><span class="term">الميم</span>: رأسها <b>دائرة صغيرة</b> وذيلها مستقيم، وتُراعى وضعيتها من السطر.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">5) اسم المفعول</span> — الصنف اللغوي (ص 162–166)</h3>
+    <div class="two">
+      <div class="mini"><b>التعريف</b>: اسم مشتق يدل على <b>من وقع عليه فعل الفاعل</b>.</div>
+      <div class="mini"><b>من الثلاثي</b>: على وزن <b>(مَفعول)</b>: كتب ← مكتوب • قال ← مقول • باع ← مبيع • دعا ← مدعوّ • رمى ← مرميّ.</div>
+      <div class="mini"><b>من غير الثلاثي</b>: مضارعه <b>مبني للمجهول</b> مع إبدال حرف المضارعة <b>ميمًا مضمومة وفتح ما قبل الآخر</b>: أكرم ← مُكرَم • استخرج ← مُستخرَج • انتظر ← مُنتظَر • علّم ← مُعلَّم.</div>
+      <div class="mini"><b>الفرق</b> بين اسم الفاعل واسم المفعول من غير الثلاثي: <b>حركة ما قبل الآخر</b> — مُكرِم (فاعل) / مُكرَم (مفعول).</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">6) الشرط</span> — الأسلوب اللغوي (ص 167–169)</h3>
+    <div class="flow">
+      <div class="step">أداة الشرط<small>إنْ • مَن • ما • مهما • متى • أين • أيّ</small></div><div class="arrow">←</div>
+      <div class="step">فعل الشرط<small>مجزوم بالسكون أو حذف النون</small></div><div class="arrow">←</div>
+      <div class="step">جواب الشرط<small>قد يقترن بالفاء</small></div>
+    </div>
+    <ul>
+      <li><span class="term">أدوات جازمة</span> (تجزم فعلين): إنْ، مَن، ما، مهما، متى، أين، أينما، حيثما، أيّ — مثل: <b>إنْ تجتهدْ تنجحْ</b> • <b>مَن يزرعْ يحصدْ</b>.</li>
+      <li><span class="term">أدوات غير جازمة</span>: إذا، لو، لولا، كلما — مثل: <b>إذا جاء نصرُ اللهِ</b>.</li>
+      <li><span class="term">الفاء</span> تقترن بالجواب إذا كان جملة اسمية أو طلبية أو مبدوءًا بـ(لن، قد، ما، السين، سوف): <b>مَن يجتهدْ فَهو ناجح</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3><span class="term">7) التمييز</span> — الوظيفة النحوية (ص 170–175)</h3>
+    <div class="two">
+      <div class="mini"><b>التعريف</b>: اسم <b>نكرة منصوب</b> يُذكر لإزالة الإبهام عن اسم قبله أو عن نسبة في الجملة — يجيب عن سؤال: <b>من أي شيء؟</b></div>
+      <div class="mini"><b>تمييز ملفوظ (ذات)</b>: يأتي بعد الأعداد من 11 فما فوق والمقادير والأوزان والكيل: اشتريتُ عشرين كتابًا • كيلو عسلًا • صاعًا قمحًا • مترًا قماشًا.</div>
+      <div class="mini"><b>تمييز ملحوظ (نسبة)</b>: يزيل إبهام نسبة الفعل إلى فاعله أو مفعوله: ازداد الطالبُ علمًا • طاب المكانُ هواءً • فجّرنا الأرضَ عيونًا.</div>
+      <div class="mini">يأتي أيضًا بعد <b>أفعل التفضيل</b>: المؤمن أكثرُ الناسِ صبرًا.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARA QUIZ LIST ============ -->
+<section id="v-aqlist" class="hidden">
+  <button class="back" onclick="show('ara')">← رجوع للعربي</button>
+  <h1>📝 نماذج الاختبار — اللغة العربية</h1>
+  <div class="sub">5 نماذج × 10 أسئلة — اضغط أي نموذج لتبدأ. أفضل نتيجة تُحفظ تلقائيًا.</div>
+  <div class="qgrid" id="aqGrid"></div>
+</section>
+
+<!-- ============ ARA QUIZ RUN ============ -->
+<section id="v-aqrun" class="hidden">
+  <button class="back" onclick="show('aqlist')">← رجوع لنماذج الاختبار</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <div style="font-size:18px;font-weight:800" id="aqTitle"></div>
+    <div style="font-size:14px;color:#9aa3af" id="aqScore"></div>
+  </div>
+  <div class="bar"><div id="aqBar" style="width:0%"></div></div>
+  <div id="aqBody"></div>
+</section>
+
 </main>
 
 <script>
@@ -386,14 +543,18 @@ function saveScore(n,pct){var s=loadScores();s[n]={best:Math.max(pct,(s[n]&&s[n]
 
 /* ============ التنقل ============ */
 function show(v){
-  ["home","sci","sum","quizlist","quizrun","writelist","writerun","videos"].forEach(function(x){
+  ["home","sci","sum","quizlist","quizrun","writelist","writerun","videos","ara","arasum","aqlist","aqrun"].forEach(function(x){
     document.getElementById("v-"+x).classList.toggle("hidden",x!==v);
-    var nb=document.getElementById("nav-"+(x==="sum"||x==="quizlist"||x==="quizrun"||x==="writelist"||x==="writerun"||x==="videos"?"sci":x));
-    if(nb) nb.classList.toggle("on",x===v);
+  });
+  var navid=(v==="sum"||v==="quizlist"||v==="quizrun"||v==="writelist"||v==="writerun"||v==="videos")?"sci":((v==="ara"||v==="arasum"||v==="aqlist"||v==="aqrun")?"ara":v);
+  ["home","sci","ara"].forEach(function(n){
+    var nb=document.getElementById("nav-"+n);
+    if(nb) nb.classList.toggle("on",n===navid);
   });
   if(v==="quizlist") renderList();
   if(v==="writelist") renderWList();
   if(v==="videos") renderVideos();
+  if(v==="aqlist") renderAList();
   window.scrollTo(0,0);
 }
 
@@ -613,6 +774,115 @@ function wFinish(){
     '<div class="note">تم حفظ نتيجتك تلقائيًا ✅</div>'+
     '<button class="btn" onclick="startWQuiz('+wcur.n+')">🔄 إعادة النموذج</button> '+
     '<button class="btn ghost" onclick="show(\'writelist\')">رجوع للقائمة</button></div>';
+}
+
+/* ============ اختبار اللغة العربية: بنك الأسئلة (s: سؤال, o: خيارات, a: رقم الجواب الصحيح) ============ */
+var ABANK = [
+ {s:"موضوع نص (ملك الحزم والعزم) هو:", o:["حكاية خيالية","سيرة ذاتية غيرية","مقالة علمية","قصة قصيرة"], a:1},
+ {s:"وُلد الملك سلمان بن عبدالعزيز في مدينة:", o:["الرياض","جدة","الدمام","مكة"], a:0},
+ {s:"بويع الملك سلمان ملكًا للمملكة العربية السعودية عام:", o:["1430هـ","1433هـ","1436هـ","1440هـ"], a:2},
+ {s:"تولّى الملك سلمان قبل المُلك إمارة:", o:["منطقة مكة","منطقة الرياض","المنطقة الشرقية","منطقة عسير"], a:1},
+ {s:"لُقّب الملك سلمان بـ(ملك الحزم والعزم) بعد:", o:["تأسيس الدولة","عاصفة الحزم","افتتاح مترو الرياض","إقامة القمة العربية"], a:1},
+ {s:"المركز الذي أسسه الملك سلمان للإغاثة يُسمى:", o:["مركز الملك فيصل","مركز الملك سلمان للإغاثة والأعمال الإنسانية","مركز الملك عبدالله","مركز الملك خالد"], a:1},
+ {s:"معنى (الحزم):", o:["الرحمة والمودة","ضبط الأمر والأخذ فيه بالثقة","التباهي والزينة","التسرع"], a:1},
+ {s:"معنى (اللحمة الوطنية):", o:["تماسك أبناء الوطن والتفافهم","شدة الحرارة","لحم الحيوان","عداو الأشقاء"], a:0},
+ {s:"من أقوال الملك سلمان:", o:["العلم نور والجهل ظلام","من خدم الحرمين الشريفين خدم دينه وبلاده","القراءة غذاء العقل","الصديق وقت الضيق"], a:1},
+ {s:"غرض قصيدة (الجبل الأشم):", o:["الفخر","المدح","الرثاء","الوصف"], a:2},
+ {s:"قيلت قصيدة الجبل الأشم في:", o:["الشيخ عبدالرحمن بن ناصر السعدي","الملك سلمان","حمد الجاسر","الملك فهد"], a:0},
+ {s:"شاعر قصيدة (الجبل الأشم) هو:", o:["أحمد شوقي","إبراهيم الدامغ","علي محمود","حافظ إبراهيم"], a:1},
+ {s:"معنى (أَشَم) في (الجبل الأشم):", o:["عريض","مرتفع","مظلم","صلب"], a:1},
+ {s:"القيمة الصريحة في البيت الأول (ورعٌ له بين الأنام تعلقُ) هي:", o:["الكرم","الشجاعة","الورع","الصدق"], a:2},
+ {s:"معنى (يُغدق) في (فتراه يُغدق ما ينال ويأربُ):", o:["يكثر قطره","يشحّ وينقطع","يسافر","ينام"], a:0},
+ {s:"معنى (الغادية):", o:["شجرة عظيمة","سحابة تنشأ بين الفجر وطلوع الشمس وتمطر","نجمة ساطعة","ريح شديدة"], a:1},
+ {s:"ما الذي غرسه الشيخ السعدي في القلوب فأثمر؟", o:["الخوف","المحبة","الحسد","الطموح"], a:1},
+ {s:"الكلمة الدالة على (شربن من أول الشرب):", o:["تهذب","نهلن","توثب","يزف"], a:1},
+ {s:"تُرسم الألف اللينة في آخر الفعل غير الثلاثي على صورة الياء (ى) إذا:", o:["سبقت بياء","لم تُسبق بياء","كان أصلها واوًا","كان الفعل ثلاثيًا"], a:1},
+ {s:"تُكتب الألف قائمة (ا) في الفعل غير الثلاثي إذا سبقتها ياء كراهة اجتماع ياءين، مثل:", o:["أعطى","اهتدى","أحيا","تمنّى"], a:2},
+ {s:"رسم الألف اللينة في فعل (اهتدى):", o:["قائمة (ا)","مقصورة (ى)","همزة على النبرة","ياء منقوطة"], a:1},
+ {s:"في الأفعال غير الثلاثية عند رسم الألف اللينة:", o:["يُنظر إلى أصلها","لا يُنظر إلى أصلها (واو أو ياء)","تُكتب دائمًا قائمة","تُحذف"], a:1},
+ {s:"اسم المفعول من الفعل (كتب):", o:["كاتب","مكتوب","كِتاب","مكتب"], a:1},
+ {s:"اسم المفعول من الفعل (أكرم):", o:["مُكرِم","مُكرَم","كريم","إكرام"], a:1},
+ {s:"الفرق بين اسم الفاعل واسم المفعول من غير الثلاثي هو:", o:["ضم ما قبل الآخر في المفعول","فتح ما قبل الآخر في المفعول","سكون ما قبل الآخر في المفعول","لا فرق بينهما"], a:1},
+ {s:"أركان أسلوب الشرط:", o:["المُفعل والفاعل","أداة الشرط وفعل الشرط وجوابه","المبتدأ والخبر","الفعل والنائب"], a:1},
+ {s:"أداة الشرط غير الجازمة من بين الآتية:", o:["إنْ","مَن","إذا","مهما"], a:2},
+ {s:"في (مَن يجتهدْ فهو ناجح) دخلت الفاء على جواب الشرط لأنه:", o:["جملة فعلية","جملة اسمية","فعل ماض","جملة شرطية"], a:1},
+ {s:"نوع التمييز في (ازداد الطالبُ علمًا):", o:["ملحوظ (نسبة)","ملفوظ (ذات)","حال","نعت"], a:0},
+ {s:"نوع التمييز في (اشتريتُ كيلو عسلًا):", o:["ملحوظ (نسبة)","ملفوظ (ذات)","مفعول به","تمييز مضاف"], a:1},
+ {s:"التمييز اسم:", o:["معرفة مرفوع","نكرة منصوب","معرفة منصوب","نكرة مرفوع"], a:1}
+];
+var ATITLES=["ملك الحزم والعزم","الجبل الأشم","الألف اللينة والرقعة","اسم المفعول","الشرط والتمييز"];
+function aTag(n){return ATITLES[(n-1)%ATITLES.length];}
+function buildAModel(n){
+  var rnd=mulberry32(n*15485863+3);
+  var idx=shuffle(Array.from(Array(ABANK.length).keys()),rnd).slice(0,10);
+  return idx.map(function(bi){
+    var q=ABANK[bi];
+    var opts=q.o.map(function(t,i){return {t:t,ok:i===q.a};});
+    return {q:q.s, opts:shuffle(opts,rnd)};
+  });
+}
+function loadAScores(){try{return JSON.parse(localStorage.getItem("manasa_ascores")||"{}");}catch(e){return {};}}
+function saveAScore(n,pct){var s=loadAScores();s[n]={best:Math.max(pct,(s[n]&&s[n].best)||0),tries:((s[n]&&s[n].tries)||0)+1};localStorage.setItem("manasa_ascores",JSON.stringify(s));}
+function renderAList(){
+  var s=loadAScores(), html="";
+  for(var n=1;n<=5;n++){
+    var sc=s[n];
+    var tag=sc? '<span class="tag done">✔ أفضل: '+sc.best+'% ('+sc.tries+' محاولة)</span>'
+              : '<span class="tag">لم تُحل بعد</span>';
+    html+='<div class="qcard" onclick="startAQuiz('+n+')"><div class="num">نموذج '+n+'</div><div class="title">عربي — '+aTag(n)+'</div><div class="meta">10 أسئلة • تصحيح فوري • درجة نهائية</div>'+tag+'</div>';
+  }
+  document.getElementById("aqGrid").innerHTML=html;
+}
+var acur=null, ai=0, ascore=0;
+function startAQuiz(n){
+  acur={n:n,qs:buildAModel(n)};
+  ai=0; ascore=0;
+  show("aqrun");
+  document.getElementById("aqTitle").textContent="📝 النموذج "+n+" — "+aTag(n);
+  renderAQ();
+}
+function renderAQ(){
+  var qs=acur.qs, q=qs[ai];
+  document.getElementById("aqScore").textContent="الدرجة: "+ascore+" / "+qs.length;
+  document.getElementById("aqBar").style.width=(ai/qs.length*100)+"%";
+  var body=document.getElementById("aqBody");
+  var h='<div class="qbox"><div class="qtext">السؤال '+(ai+1)+' من '+qs.length+': '+q.q+'</div>';
+  q.opts.forEach(function(o,i){
+    h+='<button class="opt" id="aopt'+i+'" onclick="answerA('+i+')">'+o.t+'</button>';
+  });
+  h+='<div class="qfoot"><button class="btn ghost" onclick="show(\'aqlist\')">إنهاء</button><button class="btn" id="anextBtn" onclick="nextAQ()" disabled>التالي ←</button></div></div>';
+  body.innerHTML=h;
+}
+function answerA(i){
+  var q=acur.qs[ai];
+  q.opts.forEach(function(o,j){
+    var b=document.getElementById("aopt"+j);
+    b.disabled=true;
+    if(o.ok) b.classList.add("ok");
+  });
+  var picked=document.getElementById("aopt"+i);
+  if(!q.opts[i].ok){ picked.classList.add("bad"); }
+  else ascore++;
+  document.getElementById("aqScore").textContent="الدرجة: "+ascore+" / "+acur.qs.length;
+  document.getElementById("anextBtn").disabled=false;
+  document.getElementById("anextBtn").textContent=(ai===acur.qs.length-1)?"عرض النتيجة 🎯":"التالي ←";
+}
+function nextAQ(){
+  ai++;
+  if(ai<acur.qs.length){ renderAQ(); }
+  else aFinish();
+}
+function aFinish(){
+  var total=acur.qs.length, pct=Math.round(ascore/total*100);
+  saveAScore(acur.n,pct);
+  document.getElementById("aqBar").style.width="100%";
+  document.getElementById("aqScore").textContent="الدرجة: "+ascore+" / "+total;
+  document.getElementById("aqBody").innerHTML=
+    '<div class="qbox result"><div class="big">'+ascore+' / '+total+'</div>'+
+    '<div class="grade">'+pct+'% — '+grade(pct)+'</div>'+
+    '<div class="note">تم حفظ نتيجتك تلقائيًا ✅</div>'+
+    '<button class="btn" onclick="startAQuiz('+acur.n+')">🔄 إعادة النموذج</button> '+
+    '<button class="btn ghost" onclick="show(\'aqlist\')">رجوع للقائمة</button></div>';
 }
 
 /* ============ فيديوهات المشاريع ============ */
